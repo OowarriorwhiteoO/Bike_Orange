@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bike Orange Tour — Prototipo Funcional (PWA)</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <!-- simula la pantalla del celular -->
+  <div class="phone">
+
+    <!-- header -->
+    <header>
+      <div>
+        <h1>🚲 Bike Orange Tour</h1>
+        <small>Santiago Interactivo</small>
+      </div>
+      <span>Multi-Operador</span>
+    </header>
+
+        <main>
+      <p class="intro-text">
+        Selecciona tu perfil para personalizar tu recorrido:
+      </p>
+
+      <!-- RF-01 elegir perfil -->
+      <div class="profile-toggle">
+        <button id="btnTurista" class="profile-btn active" onclick="setProfile('turista')">
+          🌍 Soy Turista<br><small>Lo típico e interactivo</small>
+        </button>
+        <button id="btnCiudadano" class="profile-btn" onclick="setProfile('ciudadano')">
+          🧭 Soy Ciudadano<br><small>Rompe la rutina</small>
+        </button>
+      </div>
+
+      <!-- las rutas se cargan desde app.js -->
+      <div id="routesContainer"></div>
+
+      <!-- tour activo, sale al apretar Iniciar (RF-02 / RF-03) -->
+      <div id="activeTour" class="interactive-box">
+        <div class="tour-header">
+          <strong id="tourTitle">Ruta Activa</strong>
+          <span class="gps-status">● GPS Activo</span>
+        </div>
+        <p class="tour-desc">
+          Modo libre y autónomo. Al acercarte a un hito se activa la audioguía:
+        </p>
+        <div id="tourStops"></div>
+      </div>
+    </main>
+
+    <!-- menu de abajo (solo visual por ahora) -->
+    <nav>
+      <span class="active">Explorar</span>
+      <span>Mapa GPS</span>
+      <span>Mis Reservas</span>
+      <span>Operadores</span>
+    </nav>
+  </div>
+
+  <!-- modal reserva (RF-04) -->
+  <div id="reserveModal" class="modal">
+    <div class="modal-content">
+      <h3>Reservar Bicicleta</h3>
+      <p id="modalRouteName" class="modal-subtitle"></p>
+
+      <label for="operatorSelect">Operador Turístico Asociado</label>
+      <select id="operatorSelect">
+        <option>Bike Orange Tour (Casa Matriz)</option>
+        <option>Santiago BiciPatrimonio</option>
+        <option>Andes Pedal Urbano</option>
+      </select>
+
+      <label for="dateInput">Fecha y Hora de Retiro</label>
+      <input type="datetime-local" id="dateInput" />
+
+      <label for="qtyInput">Cantidad de Bicicletas</label>
+      <input type="number" id="qtyInput" min="1" max="10" value="1" />
+
+      <button class="btn btn-confirm" onclick="confirmBooking()">Confirmar Reserva</button>
+      <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>
